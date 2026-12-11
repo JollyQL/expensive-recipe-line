@@ -14,6 +14,9 @@ LINE = (
 
 
 def main():
+    # The gate allows at most 160 characters; fail loudly rather than
+    # ship an invalid line if the recipe is ever edited longer.
+    assert len(LINE) <= 160, len(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
